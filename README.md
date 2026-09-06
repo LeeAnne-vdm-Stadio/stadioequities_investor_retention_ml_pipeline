@@ -15,3 +15,8 @@ A data sience pipeline which provides a model to predict whether a customer is l
 1. Activate the accounts they already have.
 2. Keep clients engaged for the long run.
 3. Understand every client's investing style.
+
+## Problem Statement
+Despite STADIOEquities having over 2.3 million registered accounts, a large portion remains inactive, with 41% never receiving a deposit and only 33% are considered active. Fundamentally, user behaviour, demographic factors, onboarding patterns and engagement characteristics associated with dormant accounts remain ambigous. Therefore, this study aims to investigate whether machine learning techniques can predict whether an account will become dormant or not by using routinely collected user data, transactional history, engagement metrics and onboarding behaviour. 
+The main purpose of this study is to generate insights which may support STADIOEquities in designing targeted interventions, improve user activation, and strenghthen long-term investor retention.
+ 
