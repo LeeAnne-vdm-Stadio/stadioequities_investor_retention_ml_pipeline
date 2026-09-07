@@ -21,6 +21,22 @@ Despite STADIOEquities having over 2.3 million registered accounts, a large port
 The main purpose of this study is to generate insights which may support STADIOEquities in designing targeted interventions, improve user activation, and strenghthen long-term investor retention.
 
 ## Repository Structure
+stadioequities_investor_retention/
+├── Datasets/
+│   ├── .gitignore
+│   └── Data_Requirements_STADIOEquities.pdf
+├── Experimental_Results/
+│   └── .gitignore
+├── Experimental_Setup/
+│   └── .gitignore
+├── Models/
+│   └── .gitignore
+├── Statistical_Helper_and_Comparison_Scripts/
+│   └── .gitignore
+├── Visualisation_Scripts/
+│   └── .gitignore
+├── LICENSE
+└── README.md
 
 
 ├───Datasets
