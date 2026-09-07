@@ -21,24 +21,18 @@ Despite STADIOEquities having over 2.3 million registered accounts, a large port
 The main purpose of this study is to generate insights which may support STADIOEquities in designing targeted interventions, improve user activation, and strenghthen long-term investor retention.
 
 ## Repository Structure
-stadioequities_investor_retention
-|
-|-- Datasets
-|   |-- Data_Requirements_STADIOEquities.pdf
-|
-|-- Experimental_Setup
-|
-|-- Experimental_Results
-|
-|-- Models
-|
-|-- Statistical_Helper_and_Comparison_Scripts
-|
-|-- Visualisation_Scripts
-|
-|-- README.md
-|-- LICENSE
-|-- .gitignore
+
+
+├───Datasets
+|   └───Data_Requirements_STADIOEquities.pdf
+├───Experimental_Results
+├───Experimental_Setup
+├───Models
+├───Statistical_Helper_and_Comparison_Scripts
+├───Visualisation_Scripts
+├───README.md
+├───LICENSE
+└───.gitignore
 
 
 ## RAAIDD Log
