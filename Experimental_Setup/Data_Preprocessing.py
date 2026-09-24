@@ -1,8 +1,9 @@
 # Import Libraries #
 import pandas as pd
-import pandas as pd
+import numpy as np
 import seaborn as sns
 import matplotlib.pyplot as plt
+from sklearn.preprocessing import RobustScaler
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
@@ -61,12 +62,7 @@ def explore_data(path=dataset) :
     sns.countplot(x='Gender', data=df)
     plt.title("Gender Distribution")
     plt.show()
-
-    # Correlation heatmap
-    plt.figure(figsize=(12,8))
-    sns.heatmap(df.corr(), annot=False, cmap='coolwarm')
-    plt.title("Correlation Heatmap")
-    plt.show()
+ 
 
     return df
 
@@ -81,9 +77,28 @@ def cleaning(df):
 
     return df
 
-# Encoding The Data #
+# Preprocessing the data #
 def preprocessing_df (df):
+    #Binary encoding for gender
     df["Gender"] = df["Gender"].map({"Male":1 , "Female":0})
+    # One-hot encoding for geography
     df = pd.get_dummies(df, columns =["Geography"], drop_first = True)
 
+    # Robust Scaling the data to handle the skewness
+    scaler=  RobustScaler()
+    skew_data = ["Balance", "EstimatedSalary"]
+
+    for var in skew_data:
+        df[var + "_scaled"] = scaler.fit_transform(df[[var]])
+    
+    # Prepare the X and y samples
+    y= df["Exited"]
+    X= df.drop(columns=["Exited"])
+
+    # Train and test sets
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y
+    )
+
+    return X_train, X_test, y_train, y_test
 
