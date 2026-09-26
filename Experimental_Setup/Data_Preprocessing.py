@@ -7,11 +7,14 @@ from sklearn.preprocessing import RobustScaler
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
+# Import Engineered Features #
+from Feature_Engineering import engineered_features
+
 # Load Data #
 
 dataset = "Datasets\churn.csv"
 def load_data(path: str = dataset) :
-    df=pd.read_csv()
+    df=pd.read_csv(path)
 
     return df
 
@@ -67,9 +70,6 @@ def explore_data(path=dataset) :
     return df
 
 
-if __name__ == "__main__":
-    explore_data()
-
 # Clean Data #
 def cleaning(df):
     drop_columns = df.drop(columns= ['RowNumber', 'CustomerId', 'Surname'])
@@ -83,6 +83,15 @@ def preprocessing_df (df):
     df["Gender"] = df["Gender"].map({"Male":1 , "Female":0})
     # One-hot encoding for geography
     df = pd.get_dummies(df, columns =["Geography"], drop_first = True)
+
+    # Add Engineered Features
+    df = engineered_features(df)
+    # Encode Feature Engineered Features
+    engineered_cats = ["CreditScoreBucket", "AgeBucket", "TenureBucket"]
+
+    for col in engineered_cats:
+        if col in df.columns:
+            df = pd.get_dummies(df, columns=[col], drop_first=True)
 
     # Robust Scaling the data to handle the skewness
     scaler=  RobustScaler()
@@ -101,4 +110,10 @@ def preprocessing_df (df):
     )
 
     return X_train, X_test, y_train, y_test
+    print(df.head())
 
+if __name__ == "__main__":
+    df = load_data()
+    df = cleaning(df)
+    explore_data()  # optional
+    X_train, X_test, y_train, y_test = preprocessing_df(df)
