@@ -1,3 +1,12 @@
+# Import Feature Engineering package 
+import sys
+import os
+
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+if CURRENT_DIR not in sys.path:
+    sys.path.append(CURRENT_DIR)
+
+
 # Import Libraries #
 import pandas as pd
 import numpy as np
@@ -8,7 +17,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 # Import Engineered Features #
+
 from Feature_Engineering import engineered_features
+
 
 # Load Data #
 
@@ -72,13 +83,14 @@ def explore_data(path=dataset) :
 
 # Clean Data #
 def cleaning(df):
-    drop_columns = df.drop(columns= ['RowNumber', 'CustomerId', 'Surname'])
+    df = df.drop(columns= ['RowNumber', 'CustomerId', 'Surname'])
     df= df.dropna()
 
     return df
 
 # Preprocessing the data #
 def preprocessing_df (df):
+       
     #Binary encoding for gender
     df["Gender"] = df["Gender"].map({"Male":1 , "Female":0})
     # One-hot encoding for geography
@@ -87,7 +99,7 @@ def preprocessing_df (df):
     # Add Engineered Features
     df = engineered_features(df)
     # Encode Feature Engineered Features
-    engineered_cats = ["CreditScoreBucket", "AgeBucket", "TenureBucket"]
+    engineered_cats = ["CreditScoreBins", "AgeBins", "TenureBins"]
 
     for col in engineered_cats:
         if col in df.columns:
@@ -108,10 +120,9 @@ def preprocessing_df (df):
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.3, random_state=42, stratify=y
     )
-
+    print (df.head())
     return X_train, X_test, y_train, y_test
-    print(df.head())
-
+   
 if __name__ == "__main__":
     df = load_data()
     df = cleaning(df)
