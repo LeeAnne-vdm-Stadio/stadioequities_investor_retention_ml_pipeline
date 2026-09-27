@@ -6,7 +6,6 @@ if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 # Import Libraries and packages #
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import( 
     accuracy_score,
     precision_score,
@@ -17,14 +16,15 @@ from sklearn.metrics import(
     classification_report
 )
 from Models.Model_2 import train_xgboost, train_xgboost2
-from Experimental_Setup.Data_Preprocessing import load_data, cleaning, preprocessing_df
+from Experimental_Setup.Data_Preprocessing import load_data, cleaning, preprocessing_df_LR, preprocessing_df_XGB
+
 
 # Version 1
 def evaluate_xgboost():
 # load data and preprocess
     df= load_data()
     df= cleaning(df)
-    X_train, X_test, y_train, y_test = preprocessing_df(df)
+    X_train, X_test, y_train, y_test = preprocessing_df_XGB(df)
 # Train model
     model= train_xgboost()
 # Predictions
@@ -41,15 +41,13 @@ def evaluate_xgboost():
     print(f"Confusion_Matrix\n", confusion_matrix(y_test, y_pred))
     print(f"Classification Report:\n", classification_report(y_test, y_pred))
 
-if __name__ == "__main__":
-    evaluate_xgboost()
 
 #Version 2
 def evaluate_xgboost2():
 # load data and preprocess
     df= load_data()
     df= cleaning(df)
-    X_train, X_test, y_train, y_test = preprocessing_df(df)
+    X_train, X_test, y_train, y_test = preprocessing_df_XGB(df)
 # Train model
     model2= train_xgboost2()
 # Predictions
@@ -66,5 +64,6 @@ def evaluate_xgboost2():
     print(f"Confusion_Matrix\n", confusion_matrix(y_test, y_pred2))
     print(f"Classification Report:\n", classification_report(y_test, y_pred2))
 
-if __name__ == "__main__":
+if __name__ == "__main__":  
+    evaluate_xgboost()
     evaluate_xgboost2()

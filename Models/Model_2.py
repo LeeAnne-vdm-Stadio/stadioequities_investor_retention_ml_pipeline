@@ -14,7 +14,7 @@ from sklearn.metrics import classification_report, roc_auc_score
 from sklearn.utils.class_weight import compute_sample_weight
 
 # import preprocessing package #
-from Experimental_Setup.Data_Preprocessing import load_data, cleaning, preprocessing_df
+from Experimental_Setup.Data_Preprocessing import load_data, cleaning, preprocessing_df_XGB
 
 # Model Version 1 #################################################################################################################################################################
 # Build Model #
@@ -22,7 +22,7 @@ def train_xgboost():
     #Load and preprocess data
     df = load_data()
     df = cleaning(df)
-    X_train, X_test, y_train, y_test = preprocessing_df(df)
+    X_train, X_test, y_train, y_test = preprocessing_df_XGB(df)
 
     # Implement a balancing technique to balance out the skewed dataset
     weights = compute_sample_weight(class_weight = "balanced", y= y_train)
@@ -45,7 +45,7 @@ def train_xgboost2():
     #Load and preprocess data
     df = load_data()
     df = cleaning(df)
-    X_train, X_test, y_train, y_test = preprocessing_df(df)
+    X_train, X_test, y_train, y_test = preprocessing_df_XGB(df)
 
     # Implement a balancing technique to balance out the skewed dataset
     weights = compute_sample_weight(class_weight = "balanced", y= y_train)
