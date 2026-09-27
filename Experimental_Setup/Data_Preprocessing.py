@@ -88,8 +88,7 @@ def cleaning(df):
 
     return df
 
-# Preprocessing the data #
-def preprocessing_df (df):
+def preprocessing_df_LR(df):
        
     #Binary encoding for gender
     df["Gender"] = df["Gender"].map({"Male":1 , "Female":0})
@@ -104,13 +103,11 @@ def preprocessing_df (df):
     for col in engineered_cats:
         if col in df.columns:
             df = pd.get_dummies(df, columns=[col], drop_first=True)
-
-    # Robust Scaling the data to handle the skewness
-    scaler=  RobustScaler()
-    skew_data = ["Balance", "EstimatedSalary"]
-
-    for var in skew_data:
-        df[var + "_scaled"] = scaler.fit_transform(df[[var]])
+    # Scaling 
+    scaler= StandardScaler()
+    numeric_cols = ["CreditScore", "Age", "Tenure", "Balance", "EstimatedSalary"]
+    df [numeric_cols] = scaler.fit_transform(df[numeric_cols])
+   
     
     # Prepare the X and y samples
     y= df["Exited"]
@@ -120,11 +117,52 @@ def preprocessing_df (df):
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.3, random_state=42, stratify=y
     )
-    print (df.head())
+   
+    return X_train, X_test, y_train, y_test
+   
+
+# Preprocessing the data for XGBoost #
+def preprocessing_df_XGB (df):
+       
+    #Binary encoding for gender
+    df["Gender"] = df["Gender"].map({"Male":1 , "Female":0})
+    # One-hot encoding for geography
+    df = pd.get_dummies(df, columns =["Geography"], drop_first = True)
+
+    # Add Engineered Features
+    df = engineered_features(df)
+    # Encode Feature Engineered Features
+    engineered_cats = ["CreditScoreBins", "AgeBins", "TenureBins"]
+
+    for col in engineered_cats:
+        if col in df.columns:
+            df = pd.get_dummies(df, columns=[col], drop_first=True)
+    # Scaling 
+    scaler= StandardScaler()
+    numeric_cols = ["CreditScore", "Age", "Tenure", "Balance", "EstimatedSalary"]
+    df [numeric_cols] = scaler.fit_transform(df[numeric_cols])
+    # Robust Scaling the data to handle the skewness
+    r_scaler=  RobustScaler()
+    skew_data = ["Balance", "EstimatedSalary"]
+
+    for var in skew_data:
+        df[var + "_scaled"] = r_scaler.fit_transform(df[[var]])
+    
+    # Prepare the X and y samples
+    y= df["Exited"]
+    X= df.drop(columns=["Exited"])
+
+    # Train and test sets
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y
+    )
+   
     return X_train, X_test, y_train, y_test
    
 if __name__ == "__main__":
     df = load_data()
     df = cleaning(df)
-    explore_data()  # optional
-    X_train, X_test, y_train, y_test = preprocessing_df(df)
+    explore_data() 
+    X_train, X_test, y_train, y_test = preprocessing_df_LR(df)
+
+    X_train, X_test, y_train, y_test = preprocessing_df_XGB(df)
