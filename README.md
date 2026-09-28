@@ -20,6 +20,7 @@ The main purpose of this study is to generate a model for insights which may sup
 
 ## Repository Structure - Updated (28/09/2026)
 - Can be found in the File_Structure.txt file
+
 ![alt text](image.png)
 
 ### Description of the Repository Folders:
