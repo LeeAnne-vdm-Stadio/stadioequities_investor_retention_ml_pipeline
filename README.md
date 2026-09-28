@@ -30,10 +30,10 @@ Datasets --> Experimental_Setup --> Models --> Experimental_Results --> Statisti
 ![alt text](image.png)
 
 ### Description of the Repository Folders:
-#### Datasets - Includes the raw and cleaned datasets
+#### Datasets - Includes the raw and cleaned datasets -- Updated: Includes Literature Review PDF
 #### Models - The python scripts for any final models built. -- Updated
 #### Experimental_Setup - Preprocessing pipeline scripts and feature engineering scripts. -- Updated 
-#### Experimental_Results - Model performance reports and comparisons of metrics.-- Updated: Includes the Final Model Recommendation PDF
+#### Experimental_Results - Model performance reports and comparisons of metrics.-- Updated: Includes the Final Model Recommendation Report PDF
 #### Statistical_Helper_and_Comparison_Scripts - Helper scripts for statistical exploratory analysis or tests on predictive models. -- Updated
 #### Visualisation_Scripts - Includes any plots or charts created to explain exploratory analysis, statistical results or model metric comparisons. -- Updated
 
