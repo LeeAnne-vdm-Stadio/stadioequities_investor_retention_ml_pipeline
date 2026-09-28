@@ -20,8 +20,8 @@ The main purpose of this study is to generate a model for insights which may sup
 
 ## Repository Structure - Updated (28/09/2026)
 - New structure can be found in the File_Structure.txt file
-
-Open and run the the folders in order for replication:
+- First go and run the requirements.txt file in your terminal using ` pip install -r requirements.txt ` to download the necessary libraries. 
+- Next Open and run the the folders in order for replication:
 
 Datasets --> Experimental_Setup --> Models --> Experimental_Results --> Statistical_Helper_and_Comparison_Scripts 
 
