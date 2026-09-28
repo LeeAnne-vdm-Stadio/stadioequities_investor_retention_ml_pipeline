@@ -42,5 +42,4 @@ preprocessing_df_XGB(df)
 
 OR 
 
-Run the Feature_Engineering.py file.
-** Note: If only one model is chosen, then just run that function and comment out the other function in the function call at the bottom**
+Run the 'Data_Preprocessing.py' file which utilises the 'Feature_Engineering.py' file.
