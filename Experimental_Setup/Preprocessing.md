@@ -1,17 +1,10 @@
-### Preprocessing ReadME 
+### Preprocessing
 
-
-# Preprocessing – Part B
-
-This document describes the data preprocessing pipeline used for both models.
-
----
+This document describes the data preprocessing pipeline used for both models in the related code file (Data_Preprocessing.py) in the Experimental Setup folder.
 
 ## Related code files
 
-Experimental_Setup/Data_Preprocessing.py
-
----
+- `Experimental_Setup/Data_Preprocessing.py`
 
 ## Preprocessing techniques
 
@@ -21,9 +14,9 @@ Experimental_Setup/Data_Preprocessing.py
 **Functions:**
 
 - `load_data()`  
-  - Loads the public churn dataset described in Part A.
+  - Loads the public churn dataset from the literature review.
 - `cleaning(df)`  
-  - Handles missing values (e.g. dropping or imputing).
+  - Handles missing values .
   - Ensures correct data types.
   - Removes obvious data quality issues.
 
@@ -53,7 +46,13 @@ Main steps:
     - `random_state=42`
     - `stratify=y`
 
-Returns:
+### 3. Preprocessing for Model 2 (XGBoost)
 
-```python
-X_train, X_test, y_train, y_test
+**Function:** `preprocessing_df_XGB(df)`
+
+The same main steps as Model 1 was used, but both a standard scaler and robust scaler were used. 
+Standard scaler was for normalisation but Robust scaler was used to deal with the multiple outliers in the unbalanced dataset.
+
+### How to reproduce:
+Replace the dataset in ' dataset = "Own file" '
+Run file by running Data_Preprocessing.py in the terminal.
