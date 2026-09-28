@@ -20,7 +20,10 @@ The main purpose of this study is to generate a model for insights which may sup
 
 ## Repository Structure - Updated (28/09/2026)
 - New structure can be found in the File_Structure.txt file
-Open and run the the folders in order for replication: Dataset --> Experimental Setup --> Models --> Experimental_Results --> Statistical_Helper_and_Comparison_Scripts --> Visualisation_Scripts
+
+Open and run the the folders in order for replication:
+
+Dataset --> Experimental Setup --> Models --> Experimental_Results --> Statistical_Helper_and_Comparison_Scripts --> Visualisation_Scripts
 
 ![alt text](image.png)
 
