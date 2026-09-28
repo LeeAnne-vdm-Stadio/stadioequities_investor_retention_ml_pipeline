@@ -53,9 +53,9 @@ def train_xgboost2():
     # XG-Boost model
     model2 = XGBClassifier(n_estimators= 500, learning_rate = 0.03, max_depth = 5, subsample = 0.8, colsample_bytree = 0.8, random_state= 42, eval_metric= "logloss")
 
+# Train model
     model2.fit(X_train, y_train, sample_weight = weights)
 
-    # Predictions
     y_pred2 = model2.predict(X_test)
     y_proba2 = model2.predict_proba(X_test)[:,1]
 

@@ -1,24 +1,18 @@
+### Model 1 Performance
 
----
-
-### `Model1Performance.MD` (Part C – Model 1)
-
-```markdown
-# Model 1 Performance – Logistic Regression
-
-This document presents the performance of Model 1 on the Part A dataset.
-
----
+Model 1 which is the logistic regresson model, was performed three times with different hyperparameters to see if improvements could be made.
+The code may be found in the related file in the Experimental_Results folder.
 
 ## Related code file
 
 - `Experimental_Results/Model1Performance.py`
 
----
+
 
 ## Metrics
+All three versions performed the same but version one was the final pick.
 
-Using the best Logistic Regression version:
+The best Logistic Regression version results :
 
 - **Accuracy:** ~0.746  
 - **Precision (class 1 – Exited):** ~0.43  
@@ -26,8 +20,11 @@ Using the best Logistic Regression version:
 - **F1 Score (class 1):** ~0.54  
 - **ROC-AUC:** ~0.81  
 
-Confusion matrix (example):
+Confusion matrix:
 
-```text
 [[1795  594]
  [ 168  443]]
+
+## How to reproduce
+
+Ensure your dataset is the dataframe being used in the preprocessing function, then run Experimental_Results/Model1Performance.py in the terminal.
