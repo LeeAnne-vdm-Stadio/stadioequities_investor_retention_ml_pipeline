@@ -19,7 +19,8 @@ Despite STADIOEquities having over 2.3 million registered accounts, a large port
 The main purpose of this study is to generate a model for insights which may support STADIOEquities in designing and implementing targeted interventions at the best time, improve client activation, and strengthen long-term investor retention.
 
 ## Repository Structure - Updated (28/09/2026)
-- Can be found in the File_Structure.txt file
+- New structure can be found in the File_Structure.txt file
+Open and run the the folders in order for replication: Dataset --> Experimental Setup --> Models --> Experimental_Results --> Statistical_Helper_and_Comparison_Scripts --> Visualisation_Scripts
 
 ![alt text](image.png)
 
