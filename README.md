@@ -23,7 +23,9 @@ The main purpose of this study is to generate a model for insights which may sup
 
 Open and run the the folders in order for replication:
 
-Dataset --> Experimental Setup --> Models --> Experimental_Results --> Statistical_Helper_and_Comparison_Scripts --> Visualisation_Scripts
+Dataset --> Experimental Setup --> Models --> Experimental_Results --> Statistical_Helper_and_Comparison_Scripts 
+
+--> Visualisation_Scripts
 
 ![alt text](image.png)
 
