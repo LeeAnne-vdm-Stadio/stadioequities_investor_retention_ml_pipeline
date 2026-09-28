@@ -56,3 +56,4 @@ Standard scaler was for normalisation but Robust scaler was used to deal with th
 ### How to reproduce:
 Replace the dataset in ' dataset = "Own file" '
 Run file by running Data_Preprocessing.py in the terminal.
+** Note: If only one model is chosen, then just run that function and comment out the other function in the function call at the bottom**

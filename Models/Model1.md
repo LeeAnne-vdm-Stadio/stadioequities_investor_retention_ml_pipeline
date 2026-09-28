@@ -1,22 +1,13 @@
+### Model 1  (Logistic Regression)
 
----
-
-### `Model1.MD` (Logistic Regression)
-
-```markdown
-# Model 1 – Logistic Regression
-
-This document describes Model 1, a Logistic Regression classifier for investor churn.
-
----
+Model 1 is a logistic regression model which specialises in binary classification problems like churn. The code to build Model 1 can be found 
+in the 'Model_1.py' file under the 'Models' folder.
 
 ## Related code files
 
 - `Models/Model_1.py`
 - `Experimental_Setup/Data_Preprocessing.py`
 - `Experimental_Results/Model1Performance.py`
-
----
 
 ## Model 1 details
 
@@ -41,23 +32,13 @@ Input data:
   - Standard scaled numeric features.
   - Engineered bins (one-hot encoded).
 
----
-
 ## Training and inference
 
 **Training function:**
 
-```python
-def train_logistic_regression():
-    df = load_data()
-    df = cleaning(df)
-    X_train, X_test, y_train, y_test = preprocessing_df_LR(df)
+train_logistic_regression()
 
-    model = LogisticRegression(
-        max_iter=2000,
-        class_weight="balanced",
-        solver="lbfgs"
-    )
 
-    model.fit(X_train, y_train)
-    return model
+### How to reproduce:
+Run Model_1.py in terminal.
+** Note: If only one model is chosen to be used, then just run that function and comment out the other function in the function call at the bottom**

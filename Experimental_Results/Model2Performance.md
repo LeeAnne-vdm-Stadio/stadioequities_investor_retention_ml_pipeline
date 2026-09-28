@@ -2,8 +2,8 @@
 
 # Model 2 Performance – XGBoost
 
-The performance and code of the XGBoost models can be found in the Model2Performance.py file,
-under the Experimental_Results folder.
+The performance and code of the XGBoost models can be found in the 'Model2Performance.py' file,
+under the 'Experimental_Results' folder.
 
 ## Related code file
 

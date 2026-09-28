@@ -1,14 +1,9 @@
+### Comparison
 
----
-
-### `Comparison.MD` (Part C – Model comparison)
-
-```markdown
 # Model Comparison – Logistic Regression vs XGBoost
 
-This document compares the best versions of Model 1 and Model 2.
-
----
+This document compares the best versions of Model 1 and Model 2 using metrics suitable for classifiaction models. The code for the metrics may be found in the 
+'Comparison.py' file in the 'Statistical_Helper_and_Comparison_Scripts' folder. The accompanying visualisations were created in the 'Visualisation_Scripts/Visual_Results.py' in the 'Visualisation_Scripts' folder, which also has all the visuals saved as png files.
 
 ## Related code file
 
@@ -23,18 +18,11 @@ This document compares the best versions of Model 1 and Model 2.
 
 Both models are evaluated on the same test set (30% hold-out, stratified).
 
----
-
 ## Summary of metrics
 
-Example (replace with actual output from `Comparison.py`):
+Example:
 
-| Model                   | Accuracy | Precision (1) | Recall (1) | F1 (1) | ROC-AUC |
-|-------------------------|----------|---------------|------------|--------|---------|
-| Best Logistic Regression| 0.746    | 0.427         | 0.725      | 0.538  | 0.808   |
-| Best XGBoost            | 0.825    | 0.554         | 0.717      | 0.625  | 0.868   |
-
----
+![alt text](image.png)
 
 ## Interpretation
 
@@ -45,11 +33,8 @@ Example (replace with actual output from `Comparison.py`):
 - Logistic Regression provides a simpler, more interpretable baseline.
 - XGBoost captures non-linear relationships and interactions better, making it more suitable for investor churn prediction.
 
----
 
 ## How to reproduce
+Run the Comparison.py script in the terminal.
 
-From the project root:
-
-```bash
-python Statistical_Helper_and_Comparison_Scripts/Comparison.py
+** Note: If only one model is chosen, then just run that model's function and comment out the other function in the function call at the bottom**

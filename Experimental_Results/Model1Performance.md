@@ -1,7 +1,7 @@
 ### Model 1 Performance
 
 Model 1 which is the logistic regresson model, was performed three times with different hyperparameters to see if improvements could be made.
-The code may be found in the related file in the Experimental_Results folder.
+The code may be found in the 'Model1Performance.py' file in the 'Experimental_Results' folder.
 
 ## Related code file
 
