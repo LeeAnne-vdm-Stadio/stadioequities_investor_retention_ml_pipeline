@@ -18,8 +18,9 @@ Finally, the main benefit of a data science pipeline is to provide a model to pr
 Despite STADIOEquities having over 2.3 million registered accounts, a large portion remains inactive, with 41% never receiving a deposit and only 33% are considered active. Fundamentally, client behaviour, demographic factors, onboarding patterns and engagement characteristics associated with dormant accounts remain ambiguous. Therefore, this study aims to build models which can predict whether an account is at high risk of becoming dormant or not, by using routinely collected client user data, trade transaction history, engagement metrics and onboarding behaviour. 
 The main purpose of this study is to generate a model for insights which may support STADIOEquities in designing and implementing targeted interventions at the best time, improve client activation, and strengthen long-term investor retention.
 
-## Repository Structure
-<img width="408" height="223" alt="image" src="https://github.com/user-attachments/assets/935557a8-c45f-402b-a9a1-53e6fd6480c0" />
+## Repository Structure - Updated (28/09/2026)
+- Can be found in the File_Structure.txt file
+![alt text](image.png)
 
 ### Description of the Repository Folders:
 #### Datasets - Includes the raw and cleaned datasets

@@ -1,6 +1,6 @@
 ### Preprocessing
 
-This document describes the data preprocessing pipeline used for both models in the related code file (Data_Preprocessing.py) in the Experimental Setup folder.
+This document describes the data preprocessing pipeline used for both models in the related code file 'Data_Preprocessing.py'in the 'Experimental Setup' folder.
 
 ## Related code files
 
