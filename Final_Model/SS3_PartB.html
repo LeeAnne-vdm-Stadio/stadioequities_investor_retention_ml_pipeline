@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Dataset Loading</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="SS3_PartB_files/libs/clipboard/clipboard.min.js"></script>
+<script src="SS3_PartB_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="SS3_PartB_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="SS3_PartB_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="SS3_PartB_files/libs/quarto-html/popper.min.js"></script>
+<script src="SS3_PartB_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="SS3_PartB_files/libs/quarto-html/anchor.min.js"></script>
+<link href="SS3_PartB_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="SS3_PartB_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="SS3_PartB_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="SS3_PartB_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="SS3_PartB_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Dataset Loading</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="95b490f8" class="cell" data-execution_count="189">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Four datasets were provided by STADIOEquities the client and loaded using Pandas. Four Datasets include: - Client Demographics - Account Activity and Funding - Trading Activity - Engagement and Behavioural Measures #### Dataset Information</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dataset</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: center;">Features</th>
+<th style="text-align: center;">Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Client Demographics</td>
+<td style="text-align: left;">Client demographic information and onboarding information.</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">5233</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Account Activity and Funding</td>
+<td style="text-align: left;">Client funding activity information, which includes the first deposit and most recent deposit dates.</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">5218</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Trading Activity</td>
+<td style="text-align: left;">Historical trading activity of each trade performed on the platform. Each trade is also linked to a client ID</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">18945</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Engagement and Behavioural Measures</td>
+<td style="text-align: left;">STADIOEquities App engagement data and client investment behaviour style data.</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">5218</td>
+</tr>
+</tbody>
+</table>
+<section id="target-class" class="level4">
+<h4 class="anchored" data-anchor-id="target-class">Target Class:</h4>
+<p>The target class is the <code>account_status</code> from the Account Activity and Funding dataset. There are five classes to predict: - Active - No Activity for 30 days - No Activity for 60 days - Dormant (Inactive for 6+ Month’s) - Never funded</p>
+<p>Since the goal of the model is to predict whether an account is at high risk for becoming dormant or not, the following classes will be used:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Target Value</th>
+<th style="text-align: center;">Meaning</th>
+<th style="text-align: center;">Classes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">No Risk</td>
+<td style="text-align: center;">Active and No activity for 30 days</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">High Risk</td>
+<td style="text-align: center;">Dormant and No Activity for 60 days</td>
+</tr>
+</tbody>
+</table>
+<p>Never funded accounts will be excluded since they have a completely different pattern and my be used in another model. ##### Class Imbalance: |Class|Count|Binary Value| |:—:|:—:|:—:| |Low Risk|861| 0| |High Risk|1595| 1|</p>
+<div id="5d2bcf38" class="cell" data-execution_count="190">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Need to move out of folder for import to work</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>Base_Directory <span class="op">=</span> Path.cwd().parent</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load Data</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>demographic_data <span class="op">=</span> Base_Directory <span class="op">/</span><span class="st">"Datasets"</span><span class="op">/</span><span class="st">"Client_Data"</span><span class="op">/</span><span class="st">"1_client_demographics.csv"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>account_data <span class="op">=</span> Base_Directory <span class="op">/</span><span class="st">"Datasets"</span><span class="op">/</span><span class="st">"Client_Data"</span><span class="op">/</span><span class="st">"2_account_activity_funding.csv"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>trading_data <span class="op">=</span> Base_Directory <span class="op">/</span><span class="st">"Datasets"</span><span class="op">/</span><span class="st">"Client_Data"</span><span class="op">/</span><span class="st">"3_trading_activity.csv"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>behavioural_data <span class="op">=</span> Base_Directory<span class="op">/</span><span class="st">"Datasets"</span><span class="op">/</span><span class="st">"Client_Data"</span><span class="op">/</span><span class="st">"4_engagement_behavioural.csv"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Load dataframes</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>df_demo <span class="op">=</span> pd.read_csv(demographic_data)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>df_fund <span class="op">=</span> pd.read_csv(account_data)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>df_trade <span class="op">=</span>pd.read_csv(trading_data)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>df_behaviour <span class="op">=</span> pd.read_csv(behavioural_data)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Check out data</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Demographic Data Size:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo.shape)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Account Activity Data Size:</span><span class="ch">\n</span><span class="ss">"</span>, df_fund.shape)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Trading Activity Data Size:</span><span class="ch">\n</span><span class="ss">"</span>, df_trade.shape)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Engagement Behaviour Data Size:</span><span class="ch">\n</span><span class="ss">"</span>, df_behaviour.shape)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Demographic Data:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo.head())</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Account Activity Data :</span><span class="ch">\n</span><span class="ss">"</span>, df_fund.head())</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Trading Activity Data :</span><span class="ch">\n</span><span class="ss">"</span>, df_trade.head())</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Engagement Behaviour Data:</span><span class="ch">\n</span><span class="ss">"</span>, df_behaviour.head())</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Check out the statistics</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Demographic Stats:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo.describe()) <span class="co"># Max Age is 135 which goes against the age limit and min is 16.</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Account Activity Stats:</span><span class="ch">\n</span><span class="ss">"</span>, df_fund.describe()) <span class="co"># Nothing out of the ordinary</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Trading Activity Stats:</span><span class="ch">\n</span><span class="ss">"</span>, df_trade.describe()) <span class="co"># Nothing out of the ordinary</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Engagement Behaviour Stats:</span><span class="ch">\n</span><span class="ss">"</span>, df_behaviour.describe()) <span class="co"># Nothing out of the ordinary</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking unique columns</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique income brackets:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"income_bracket"</span>].unique())</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Risk Profile:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"risk_profile"</span>].unique())</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Investment_Style:</span><span class="ch">\n</span><span class="ss">"</span>, df_behaviour[<span class="st">"investment_style"</span>].unique())</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Gender:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"gender"</span>].unique())</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co"># remove the Never funded accounts in a new copy of the account activity data</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>df_fund_NF <span class="op">=</span> df_fund [df_fund[<span class="st">"account_status"</span>] <span class="op">!=</span> <span class="st">"Never Funded"</span>].copy()</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="co"># creating class target </span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>high_risk_class <span class="op">=</span> [</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    <span class="st">"No Activity for 60 Days"</span>, <span class="st">"Dormant (Inactive for 6+ Month's)"</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>df_fund_NF[<span class="st">"dormancy_risk"</span>] <span class="op">=</span> (df_fund_NF[<span class="st">"account_status"</span>].isin(high_risk_class).astype(<span class="bu">int</span>))</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the new class distribution</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"New Account Data:</span><span class="ch">\n</span><span class="ss">"</span>, df_fund_NF[[<span class="st">"dormancy_risk"</span>, <span class="st">"account_status"</span>]].head())</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Visual Representation of class imbalance</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_fund_NF[<span class="st">"dormancy_risk"</span>].value_counts())</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>sns.countplot (data <span class="op">=</span> df_fund_NF, x<span class="op">=</span><span class="st">'dormancy_risk'</span>,  palette<span class="op">=</span> <span class="st">"Set2"</span>, hue <span class="op">=</span> <span class="st">'dormancy_risk'</span>, legend <span class="op">=</span> <span class="va">False</span>)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Class Imbalance"</span>)</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Demographic Data Size:
+ (5233, 9)
+Account Activity Data Size:
+ (5218, 11)
+Trading Activity Data Size:
+ (18945, 16)
+Engagement Behaviour Data Size:
+ (5218, 9)
+Demographic Data:
+   client_id account_creation_date   age gender       province  \
+0    C10001      2023/09/04 12:28  39.0      M        Gauteng   
+1    C10002      2025/10/09 21:19  28.0      M     Mpumalanga   
+2    C10003      2023/11/06 20:59  41.0      F     North West   
+3    C10004      2026/05/30 05:44  54.0      M  Northern Cape   
+4    C10005      2026/01/09 09:19  16.0      F     Free-State   
+
+  employment_status income_bracket  risk_profile  onboarding_completion  
+0        Unemployed      R15k-R25k    Aggressive                   True  
+1        Unemployed           &lt;R5k      Moderate                  False  
+2         Part-Time      R25k-R40k  Conservative                   True  
+3         Full-Time      R15k-R25k      Moderate                   True  
+4           Student      R10k-R15k      Moderate                   True  
+Account Activity Data :
+   client_id first_deposit_date last_deposit_date  first_deposit_amount  \
+0    C10001                NaN               NaN                   NaN   
+1    C10002                NaN               NaN                   NaN   
+2    C10003   2023/11/13 22:20  2024/05/23 16:12                218.98   
+3    C10004   2026/05/31 12:10  2026/08/15 15:40                 50.00   
+4    C10005                NaN               NaN                   NaN   
+
+   last_deposit_amount  total_deposit_value  number_of_deposits  \
+0                  NaN                 0.00                   0   
+1                  NaN                 0.00                   0   
+2              4678.67             15139.57                   9   
+3               269.24              5664.28                   5   
+4                  NaN                 0.00                   0   
+
+   total_withdrawal_amount  number_of_withdrawals           account_status  \
+0                     0.00                      0             Never Funded   
+1                     0.00                      0             Never Funded   
+2                  3436.74                      7  No Activity for 60 Days   
+3                     0.00                      0                   Active   
+4                     0.00                      0             Never Funded   
+
+   portfolio_value  
+0             0.00  
+1             0.00  
+2         13069.49  
+3          9018.05  
+4             0.00  
+Trading Activity Data :
+   client_id trade_id        trade_date trade_type        trade_name  \
+0    C13365   T22606  2024/09/17 15:18     Equity  Vanguard S&amp;P 500   
+1    C14907   T27957  2025/08/26 21:17     Equity        Old Mutual   
+2    C14789   T27556  2023/09/18 04:08     Equity           Bidvest   
+3    C12438   T19169  2024/07/05 10:28        ETF     Satrix Top 40   
+4    C15183   T28873  2026/02/05 13:13        ETF       NewGold ETF   
+
+  trade_action  trade_amount  quantity  price_per_unit  trade_fee  \
+0          Buy         35.29     0.610           57.85       0.10   
+1          Buy         68.81     0.806           85.37       0.31   
+2          Buy        280.78     0.987          284.48       0.73   
+3          Buy       1910.33    12.999          146.96      10.56   
+4          Buy        253.55     1.726          146.90       0.72   
+
+   portfolio_allocation_percentage  holding_period_days  auto_invest_flag  \
+0                             0.04                  NaN              True   
+1                             1.00                  NaN             False   
+2                             1.00                  NaN             False   
+3                             0.24                  NaN             False   
+4                             1.00                  NaN              True   
+
+  market_condition trade_channel  stop_loss_or_limit_order  
+0          Neutral       Web App                     False  
+1          Neutral    Mobile App                     False  
+2          Bullish    Mobile App                      True  
+3          Bullish    Mobile App                     False  
+4          Neutral    Mobile App                     False  
+Engagement Behaviour Data:
+   client_id  app_login_frequency   last_login_date  watchlist_count  \
+0    C10001                    8  2026/06/27 14:57                3   
+1    C10002                    0  2026/07/15 23:43                8   
+2    C10003                   16  2026/05/03 12:51                5   
+3    C10004                   13  2026/06/25 10:19                9   
+4    C10005                    0  2026/03/02 22:17               11   
+
+   completed_education_modules  notification_click_through_rate  \
+0                            1                             0.38   
+1                            2                             0.00   
+2                            5                             0.37   
+3                            1                             0.21   
+4                            0                             0.10   
+
+      investment_style  support_tickets_logged  marketing_emails_opened  
+0             Inactive                       2                        8  
+1             Inactive                       0                       10  
+2  Passive/Auto-invest                       1                       10  
+3             Inactive                       0                        6  
+4             Inactive                       1                        2  
+Demographic Stats:
+                age
+count  5209.000000
+mean     32.164755
+std      11.304566
+min      16.000000
+25%      23.000000
+50%      32.000000
+75%      39.000000
+max     135.760000
+Account Activity Stats:
+        first_deposit_amount  last_deposit_amount  total_deposit_value  \
+count           2456.000000          2456.000000          5218.000000   
+mean             904.399670          1016.712268          3476.199814   
+std             1337.882986          1565.810999          6081.477496   
+min               50.000000            50.000000             0.000000   
+25%              244.300000           286.742500             0.000000   
+50%              500.355000           606.845000             0.000000   
+75%             1065.080000          1193.460000          5200.950000   
+max            22862.060000         39628.130000         60830.020000   
+
+       number_of_deposits  total_withdrawal_amount  number_of_withdrawals  \
+count         5218.000000               5218.00000            5218.000000   
+mean             3.213108                736.38476               1.160215   
+std              4.376235               1761.90413               1.764127   
+min              0.000000                  0.00000               0.000000   
+25%              0.000000                  0.00000               0.000000   
+50%              0.000000                  0.00000               0.000000   
+75%              6.000000                586.31000               2.000000   
+max             21.000000              28176.17000               9.000000   
+
+       portfolio_value  
+count      5218.000000  
+mean       3452.360761  
+std        6331.374415  
+min           0.000000  
+25%           0.000000  
+50%           0.000000  
+75%        4789.427500  
+max       78406.000000  
+Trading Activity Stats:
+        trade_amount      quantity  price_per_unit     trade_fee  \
+count  1.894500e+04  18945.000000    18945.000000  18945.000000   
+mean   4.024147e+03      7.330980      462.710886     13.958188   
+std    6.145671e+04     17.415851     1444.810520    177.513323   
+min    3.000000e-02      0.002000        0.500000      0.100000   
+25%    1.039900e+02      1.070000       55.080000      0.350000   
+50%    4.093300e+02      2.756000      148.920000      1.430000   
+75%    1.624350e+03      6.970000      410.580000      5.730000   
+max    7.812893e+06    598.244000    90000.000000  22205.280000   
+
+       portfolio_allocation_percentage  holding_period_days  
+count                     18945.000000          5046.000000  
+mean                          0.468049           133.655767  
+std                           0.436326            90.977041  
+min                           0.010000             1.000000  
+25%                           0.030000            60.000000  
+50%                           0.290000           121.000000  
+75%                           1.000000           195.000000  
+max                           1.000000           492.000000  
+Engagement Behaviour Stats:
+        app_login_frequency  watchlist_count  completed_education_modules  \
+count          5218.000000      5218.000000                  5218.000000   
+mean              8.255654         4.506708                     2.530471   
+std               6.152633         3.082231                     1.986713   
+min               0.000000         0.000000                     0.000000   
+25%               3.000000         2.000000                     1.000000   
+50%               8.000000         4.000000                     2.000000   
+75%              12.000000         7.000000                     4.000000   
+max              30.000000        16.000000                    10.000000   
+
+       notification_click_through_rate  support_tickets_logged  \
+count                      5218.000000             5218.000000   
+mean                          0.271184                0.792449   
+std                           0.145947                0.910424   
+min                           0.000000                0.000000   
+25%                           0.170000                0.000000   
+50%                           0.270000                1.000000   
+75%                           0.370000                1.000000   
+max                           0.820000                5.000000   
+
+       marketing_emails_opened  
+count              5218.000000  
+mean                  5.184937  
+std                   3.915744  
+min                   0.000000  
+25%                   2.000000  
+50%                   5.000000  
+75%                   8.000000  
+max                  23.000000  
+Unique income brackets:
+ ['R15k-R25k' '&lt;R5k' 'R25k-R40k' 'R10k-R15k' 'R5k-R10k' 'R40k-R70k'
+ 'Prefer Not to Say' '&gt;R70k']
+Unique Risk Profile:
+ ['Aggressive' 'Moderate' 'Conservative']
+Unique Investment_Style:
+ ['Inactive' 'Passive/Auto-invest' 'Diversified' 'Equity-focused'
+ 'Retirement-focused' 'Crypto-heavy' 'Speculative' 'ETF-focused']
+Unique Gender:
+ ['M' 'F' 'Prefer Not to Say' 'Other' ' F ' ' M ' 'f' 'm' 'other'
+ 'Prefer  Not  to  Say']
+New Account Data:
+    dormancy_risk                     account_status
+2              1            No Activity for 60 Days
+3              0                             Active
+5              0                             Active
+6              1  Dormant (Inactive for 6+ Month's)
+7              1            No Activity for 60 Days
+dormancy_risk
+1    1595
+0     861
+Name: count, dtype: int64</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="SS3_PartB_files/figure-html/cell-3-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="dataset-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="dataset-cleaning">Dataset Cleaning</h2>
+<p>Data cleaning will be split into two stages: - Data cleaning and Feature Engineering of the four datasets - Merging of the four datasets and cleaning the new dataset</p>
+<section id="data-cleaning-and-feature-engineering" class="level5">
+<h5 class="anchored" data-anchor-id="data-cleaning-and-feature-engineering">Data Cleaning and Feature Engineering</h5>
+<div id="24b36926" class="cell" data-execution_count="191">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">""" </span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">Before preprocssing for the model can take place, the data needs to be cleaned, feature engineered and merged into one dataset. There are currently there 4 datasets:</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">- df_demo = demographic_data</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">- df_fund_NF = account_data (with the new classes)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">- df_trade = trading_data</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">- df_behaviour = behavioural_data</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">Firstly, the duplicates will be removed and missing values will be replaced with the median. </span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">Secondly, the trading data requires new features due to implementing aggregations to ensure the data can be merged with the other datasets. Currently, the trading data consists</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">of trade records and there may be multiple rows linked to one client ID, therefore, important features for trading behviour will be made and used instead.</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">""" Cleaning of Each Dataset"""</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Clean categorical fields to ensure they are the same.</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>df_fund2 <span class="op">=</span> df_fund_NF <span class="co"># Using the new dataframe, just naming it something easier.</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>demo_cat_cols <span class="op">=</span> [<span class="st">"client_id"</span>, <span class="st">"province"</span>, <span class="st">"employment_status"</span>, <span class="st">"risk_profile"</span>, <span class="st">"onboarding_completion"</span>]</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>activity_cat_cols <span class="op">=</span> [<span class="st">"client_id"</span>, <span class="st">"account_status"</span>]</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>trading_cat_cols <span class="op">=</span> [<span class="st">"client_id"</span>, <span class="st">"trade_id"</span>, <span class="st">"trade_type"</span>, <span class="st">"trade_name"</span>, <span class="st">"auto_invest_flag"</span>, <span class="st">"market_condition"</span>, <span class="st">"trade_channel"</span>, <span class="st">"stop_loss_or_limit_order"</span>]</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>behaviour_cat_cols <span class="op">=</span> [<span class="st">"client_id"</span>, <span class="st">"investment_style"</span>]</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> demo_cat_cols:</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    df_demo[col]<span class="op">=</span> df_demo[col].astype(<span class="bu">str</span>).<span class="bu">str</span>.strip()</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> activity_cat_cols:</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    df_fund2[col]<span class="op">=</span> df_fund2[col].astype(<span class="bu">str</span>).<span class="bu">str</span>.strip()</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> trading_cat_cols:</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    df_trade[col]<span class="op">=</span> df_trade[col].astype(<span class="bu">str</span>).<span class="bu">str</span>.strip()</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> behaviour_cat_cols:</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    df_behaviour[col]<span class="op">=</span> df_behaviour[col].astype(<span class="bu">str</span>).<span class="bu">str</span>.strip()</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Check null values.</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Demographic Null Values</span><span class="ch">\n</span><span class="ss">"</span>, df_demo.isnull().<span class="bu">sum</span>()) <span class="co"># Has 24 null values at age.</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Account Activity Null Values :</span><span class="ch">\n</span><span class="ss">"</span>, df_fund.isnull().<span class="bu">sum</span>()) <span class="co"># Has null values for first_deposit_date, last_deposit_date, first_deposit_amount and last_deposit_amount.</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Account Activity Null Values :</span><span class="ch">\n</span><span class="ss">"</span>, df_fund2.isnull().<span class="bu">sum</span>()) <span class="co"># Has 0 null values for first_deposit_date, last_deposit_date, first_deposit_amount and last_deposit_amount.</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Trading Activity Null Values :</span><span class="ch">\n</span><span class="ss">"</span>, df_trade.isnull().<span class="bu">sum</span>()) <span class="co"># Has 13899 null values for holding_period_days.</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Engagement Behaviour Null Values:</span><span class="ch">\n</span><span class="ss">"</span>, df_behaviour.isnull().<span class="bu">sum</span>()) <span class="co"># Has no null values.</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="co">## Checking unique columns again:</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Unique income brackets:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"income_bracket"</span>].unique())</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Risk Profile:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"risk_profile"</span>].unique())</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Investment_Style:</span><span class="ch">\n</span><span class="ss">"</span>, df_behaviour[<span class="st">"investment_style"</span>].unique())</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Gender:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"gender"</span>].unique())</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Onboarding Completion:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"onboarding_completion"</span>].unique())</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="co">## Cleaning the gender column</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>df_demo[<span class="st">"gender"</span>] <span class="op">=</span> df_demo[<span class="st">"gender"</span>].<span class="bu">str</span>.title().<span class="bu">str</span>.split().<span class="bu">str</span>.join(<span class="st">' '</span>)</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Gender:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"gender"</span>].unique())</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2b: Check causes for null values.</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="co">## Age has missing values</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="co">## Account Activity null values are from never funded accounts, therefore by using the new dataset we do not have any null values.</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="co">## Trading activity has many null values for holding period days which indicate a buy trade has occured but no selling. </span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2C: Deal with missing values appropriately.</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="co">## Remove the missing ages since it is insignificant for the data size.</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>df_demo<span class="op">=</span> df_demo.dropna()</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: Check for duplicates.</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Demographic Duplicate Values</span><span class="ch">\n</span><span class="ss">"</span>, df_demo.duplicated().<span class="bu">sum</span>(), df_demo.duplicated().<span class="bu">any</span>()) <span class="co"># Has 15.</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Account Activity Duplicate Values :</span><span class="ch">\n</span><span class="ss">"</span>, df_fund.duplicated().<span class="bu">sum</span>(), df_fund.duplicated().<span class="bu">any</span>()) <span class="co"># Has 0.</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Trading Activity Duplicate Values :</span><span class="ch">\n</span><span class="ss">"</span>, df_trade.duplicated().<span class="bu">sum</span>(), df_trade.duplicated().<span class="bu">any</span>()) <span class="co"># Has 0.</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Engagement Behaviour Duplicate Values:</span><span class="ch">\n</span><span class="ss">"</span>, df_behaviour.duplicated().<span class="bu">sum</span>(), df_behaviour.duplicated().<span class="bu">any</span>()) <span class="co"># Has 0.</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3b: Check which duplicates</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Duplicate Records:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[df_demo.duplicated()])</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Duplicate Records for Client ID:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[df_demo.duplicated(subset<span class="op">=</span> [<span class="st">"client_id"</span>, <span class="st">"gender"</span>, <span class="st">"province"</span>, <span class="st">"income_bracket"</span>, <span class="st">"account_creation_date"</span>])])</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3C: Remove duplicates</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>df_demo <span class="op">=</span> df_demo.drop_duplicates()</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 4: Deal with out of ordinary data from the statistics information obtained.</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="co">## Check how many people are above the age limit of 100.</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rows above age 100:</span><span class="ch">\n</span><span class="ss">"</span>, (df_demo[<span class="st">"age"</span>]<span class="op">&gt;</span><span class="dv">100</span>).<span class="bu">sum</span>())</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="co">## Step 4b: Remove those clients</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>df_demo <span class="op">=</span> df_demo[df_demo[<span class="st">"age"</span>] <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="co">## Step 4c: Checking if removal was successful.</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rows above age 100:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"age"</span>].describe())</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="co">""" Feature Engineering For the Demographic and Account Activity Datasets """</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Create account age in the demographic dataset.</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>extract_date <span class="op">=</span> pd.Timestamp(<span class="st">"2026/10/23"</span>) <span class="co"># Date at which data is being cleaned.</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>df_demo[<span class="st">"account_creation_date"</span>] <span class="op">=</span>pd.to_datetime(df_demo[<span class="st">"account_creation_date"</span>]) <span class="co"># Convert to datetime.</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>df_demo[<span class="st">"account_age_days"</span>] <span class="op">=</span> ((extract_date <span class="op">-</span> df_demo[<span class="st">"account_creation_date"</span>]).dt.days) <span class="co"># Create new feature for account age</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Account Age Days:</span><span class="ch">\n</span><span class="ss">"</span>, df_demo[<span class="st">"account_age_days"</span>].head())</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Create average deposit size for account activity</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>df_fund2[<span class="st">"avg_deposit_size"</span>] <span class="op">=</span> (df_fund2[<span class="st">"total_deposit_value"</span>]<span class="op">/</span>df_fund2[<span class="st">"number_of_deposits"</span>].replace(<span class="dv">0</span>,<span class="dv">1</span>)) <span class="co"># Replacing 0 with 1 prevents division by zero</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Create withdrawal deposit ratio for account activity</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>df_fund2[<span class="st">"withdrawal_deposit_ratio"</span>] <span class="op">=</span> (df_fund2[<span class="st">"total_withdrawal_amount"</span>]<span class="op">/</span>df_fund2[<span class="st">"total_deposit_value"</span>].replace(<span class="dv">0</span>,<span class="dv">1</span>)) <span class="co"># Replacing 0 with 1 prevents division by zero</span></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a><span class="co">""" Aggregation of features in the Trading Dataset """</span></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="co"># The current trading dataset is hard to merge with the other datasets due to the data recording trades taken place instead of the average for each client.</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a><span class="co">#  Hence, aggregation is required to ensure compatible merging.</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a><span class="co">#####################################################################################################################################################################################</span></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="co">#Found an Error after running code the first time, objects in the dataset blocked the aggregation. Therefore, checking if the two boolean like columns are objects or strings. </span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>df_trade[[</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>    <span class="st">"auto_invest_flag"</span>,</span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>    <span class="st">"stop_loss_or_limit_order"</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>]].dtypes <span class="co"># Yes they are objects instead, so they require conversion.</span></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a><span class="co"># Converting to boolean datatype</span></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>df_trade[<span class="st">"auto_invest_flag"</span>] <span class="op">=</span> (df_trade[<span class="st">"auto_invest_flag"</span>].astype(<span class="bu">str</span>).<span class="bu">str</span>.strip().<span class="bu">map</span>({<span class="st">"True"</span>: <span class="dv">1</span>,<span class="st">"False"</span>: <span class="dv">0</span>}))</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>df_trade[<span class="st">"stop_loss_or_limit_order"</span>] <span class="op">=</span> (df_trade[<span class="st">"stop_loss_or_limit_order"</span>].astype(<span class="bu">str</span>).<span class="bu">str</span>.strip().<span class="bu">map</span>({<span class="st">"True"</span>: <span class="dv">1</span>,<span class="st">"False"</span>: <span class="dv">0</span>}))</span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_trade[<span class="st">"auto_invest_flag"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_trade[<span class="st">"stop_loss_or_limit_order"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_trade.dtypes)</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="co">######################################################################################################################################################################################</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Aggregate to client level</span></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>trade_agg <span class="op">=</span> df_trade.groupby(<span class="st">"client_id"</span>).agg({</span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>    <span class="st">"trade_id"</span>:<span class="st">"count"</span>, <span class="co">#activity amount</span></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a>    <span class="st">"trade_amount"</span> : [<span class="st">"sum"</span>, <span class="st">"mean"</span>], <span class="co">#Trade value</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>    <span class="st">"trade_fee"</span>: [<span class="st">"sum"</span>, <span class="st">"mean"</span>], <span class="co"># Fees for trade</span></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>    <span class="st">"portfolio_allocation_percentage"</span>: <span class="st">"mean"</span>, <span class="co"># Average</span></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>    <span class="st">"holding_period_days"</span>: <span class="st">"median"</span>, <span class="co"># Holding behaviour</span></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>    <span class="st">"auto_invest_flag"</span>: <span class="st">"mean"</span>, <span class="co"># Automation behaviour</span></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>    <span class="st">"quantity"</span>: <span class="st">"mean"</span>, <span class="co"># Trade size</span></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>    <span class="st">"price_per_unit"</span>: <span class="st">"mean"</span>,</span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>    <span class="st">"stop_loss_or_limit_order"</span> : <span class="st">"mean"</span> </span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a> })</span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>trade_agg.columns <span class="op">=</span> [</span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>    <span class="st">"number_of_trades"</span>, <span class="st">"total_trade_amount"</span>, <span class="st">"avg_trade_amount"</span>, <span class="st">"total_trade_fee"</span>, <span class="st">"avg_trade_fee"</span>,</span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>    <span class="st">"avg_portfolio_allocation"</span>, <span class="st">"median_holding_period"</span>, <span class="st">"auto_invest_ratio"</span>, <span class="st">"avg_quantity"</span>, <span class="st">"avg_price_per_unit"</span>, <span class="st">"stop_loss_ratio"</span></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Reset the index</span></span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>trade_agg <span class="op">=</span> trade_agg.reset_index() </span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(trade_agg.head())</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a><span class="co">""" Removal of Leakage Columns in the Engagement and Behavioural Measures Dataset """</span></span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Remove leakage column.</span></span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a><span class="co">#df_behaviour = df_behaviour.drop(columns= ["last_login_date"])</span></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Create an engagement score for behaviour.</span></span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>df_behaviour[<span class="st">"engagement_score"</span>] <span class="op">=</span> (</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>    df_behaviour[<span class="st">"app_login_frequency"</span>] <span class="op">+</span> df_behaviour[<span class="st">"watchlist_count"</span>] <span class="op">+</span> df_behaviour[<span class="st">"completed_education_modules"</span>]<span class="op">+</span> df_behaviour[<span class="st">"marketing_emails_opened"</span>] <span class="co"># positive behaviours</span></span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Data Types:"</span>, df_trade.dtypes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Demographic Null Values
+ client_id                 0
+account_creation_date     0
+age                      24
+gender                    0
+province                  0
+employment_status         0
+income_bracket            0
+risk_profile              0
+onboarding_completion     0
+dtype: int64
+Account Activity Null Values :
+ client_id                     0
+first_deposit_date         2762
+last_deposit_date          2762
+first_deposit_amount       2762
+last_deposit_amount        2762
+total_deposit_value           0
+number_of_deposits            0
+total_withdrawal_amount       0
+number_of_withdrawals         0
+account_status                0
+portfolio_value               0
+dtype: int64
+Account Activity Null Values :
+ client_id                  0
+first_deposit_date         0
+last_deposit_date          0
+first_deposit_amount       0
+last_deposit_amount        0
+total_deposit_value        0
+number_of_deposits         0
+total_withdrawal_amount    0
+number_of_withdrawals      0
+account_status             0
+portfolio_value            0
+dormancy_risk              0
+dtype: int64
+Trading Activity Null Values :
+ client_id                              0
+trade_id                               0
+trade_date                             0
+trade_type                             0
+trade_name                             0
+trade_action                           0
+trade_amount                           0
+quantity                               0
+price_per_unit                         0
+trade_fee                              0
+portfolio_allocation_percentage        0
+holding_period_days                13899
+auto_invest_flag                       0
+market_condition                       0
+trade_channel                          0
+stop_loss_or_limit_order               0
+dtype: int64
+Engagement Behaviour Null Values:
+ client_id                          0
+app_login_frequency                0
+last_login_date                    0
+watchlist_count                    0
+completed_education_modules        0
+notification_click_through_rate    0
+investment_style                   0
+support_tickets_logged             0
+marketing_emails_opened            0
+dtype: int64
+
+Unique income brackets:
+ ['R15k-R25k' '&lt;R5k' 'R25k-R40k' 'R10k-R15k' 'R5k-R10k' 'R40k-R70k'
+ 'Prefer Not to Say' '&gt;R70k']
+Unique Risk Profile:
+ ['Aggressive' 'Moderate' 'Conservative']
+Unique Investment_Style:
+ ['Inactive' 'Passive/Auto-invest' 'Diversified' 'Equity-focused'
+ 'Retirement-focused' 'Crypto-heavy' 'Speculative' 'ETF-focused']
+Unique Gender:
+ ['M' 'F' 'Prefer Not to Say' 'Other' ' F ' ' M ' 'f' 'm' 'other'
+ 'Prefer  Not  to  Say']
+Unique Onboarding Completion:
+ ['True' 'False']
+Unique Gender:
+ ['M' 'F' 'Prefer Not To Say' 'Other']
+Demographic Duplicate Values
+ 15 True
+Account Activity Duplicate Values :
+ 0 False
+Trading Activity Duplicate Values :
+ 0 False
+Engagement Behaviour Duplicate Values:
+ 0 False
+Duplicate Records:
+      client_id account_creation_date   age gender        province  \
+5218    C11502      2023/03/20 14:45  49.0      M         Gauteng   
+5219    C14950      2025/03/09 09:20  32.0      M         Gauteng   
+5220    C11809      2024/11/21 04:44  35.0      F         Limpopo   
+5221    C10453      2024/12/04 14:21  42.0      F  Kwa-Zulu Natal   
+5222    C10985      2022/03/13 10:56  28.0      F      North West   
+5223    C10437      2026/02/14 11:55  37.0      F  Kwa-Zulu Natal   
+5224    C12979      2025/05/02 10:49  16.0      M      Free-State   
+5225    C13056      2022/03/10 17:05  57.0      F  Kwa-Zulu Natal   
+5226    C10238      2023/09/28 13:43  34.0      M         Gauteng   
+5227    C10739      2024/05/12 04:51  59.0      F  Kwa-Zulu Natal   
+5228    C11121      2022/07/18 09:13  41.0      F      North West   
+5229    C11575      2023/04/02 06:58  60.0      M    Western Cape   
+5230    C10646      2025/04/03 17:30  43.0      F    Western Cape   
+5231    C13453      2022/07/17 00:26  20.0      M    Eastern Cape   
+5232    C10781      2025/05/24 21:33  35.0      M  Kwa-Zulu Natal   
+
+     employment_status income_bracket  risk_profile onboarding_completion  
+5218         Full-Time          &gt;R70k      Moderate                  True  
+5219         Full-Time      R40k-R70k      Moderate                  True  
+5220         Full-Time      R40k-R70k  Conservative                  True  
+5221         Full-Time       R5k-R10k  Conservative                 False  
+5222         Full-Time      R15k-R25k  Conservative                  True  
+5223         Full-Time      R40k-R70k      Moderate                  True  
+5224           Student      R25k-R40k      Moderate                 False  
+5225         Full-Time           &lt;R5k    Aggressive                  True  
+5226           Retired      R25k-R40k  Conservative                  True  
+5227           Retired      R10k-R15k      Moderate                 False  
+5228         Full-Time       R5k-R10k      Moderate                  True  
+5229         Full-Time          &gt;R70k    Aggressive                  True  
+5230         Full-Time           &lt;R5k      Moderate                  True  
+5231           Student      R15k-R25k      Moderate                 False  
+5232           Student           &lt;R5k      Moderate                  True  
+Duplicate Records for Client ID:
+      client_id account_creation_date   age gender        province  \
+5218    C11502      2023/03/20 14:45  49.0      M         Gauteng   
+5219    C14950      2025/03/09 09:20  32.0      M         Gauteng   
+5220    C11809      2024/11/21 04:44  35.0      F         Limpopo   
+5221    C10453      2024/12/04 14:21  42.0      F  Kwa-Zulu Natal   
+5222    C10985      2022/03/13 10:56  28.0      F      North West   
+5223    C10437      2026/02/14 11:55  37.0      F  Kwa-Zulu Natal   
+5224    C12979      2025/05/02 10:49  16.0      M      Free-State   
+5225    C13056      2022/03/10 17:05  57.0      F  Kwa-Zulu Natal   
+5226    C10238      2023/09/28 13:43  34.0      M         Gauteng   
+5227    C10739      2024/05/12 04:51  59.0      F  Kwa-Zulu Natal   
+5228    C11121      2022/07/18 09:13  41.0      F      North West   
+5229    C11575      2023/04/02 06:58  60.0      M    Western Cape   
+5230    C10646      2025/04/03 17:30  43.0      F    Western Cape   
+5231    C13453      2022/07/17 00:26  20.0      M    Eastern Cape   
+5232    C10781      2025/05/24 21:33  35.0      M  Kwa-Zulu Natal   
+
+     employment_status income_bracket  risk_profile onboarding_completion  
+5218         Full-Time          &gt;R70k      Moderate                  True  
+5219         Full-Time      R40k-R70k      Moderate                  True  
+5220         Full-Time      R40k-R70k  Conservative                  True  
+5221         Full-Time       R5k-R10k  Conservative                 False  
+5222         Full-Time      R15k-R25k  Conservative                  True  
+5223         Full-Time      R40k-R70k      Moderate                  True  
+5224           Student      R25k-R40k      Moderate                 False  
+5225         Full-Time           &lt;R5k    Aggressive                  True  
+5226           Retired      R25k-R40k  Conservative                  True  
+5227           Retired      R10k-R15k      Moderate                 False  
+5228         Full-Time       R5k-R10k      Moderate                  True  
+5229         Full-Time          &gt;R70k    Aggressive                  True  
+5230         Full-Time           &lt;R5k      Moderate                  True  
+5231           Student      R15k-R25k      Moderate                 False  
+5232           Student           &lt;R5k      Moderate                  True  
+Rows above age 100:
+ 4
+Rows above age 100:
+ count    5190.000000
+mean       32.077936
+std        11.036756
+min        16.000000
+25%        23.000000
+50%        32.000000
+75%        39.000000
+max        77.990000
+Name: age, dtype: float64
+Account Age Days:
+ 0    1144
+1     378
+2    1081
+3     145
+4     286
+Name: account_age_days, dtype: int64
+auto_invest_flag
+0    14013
+1     4932
+Name: count, dtype: int64
+stop_loss_or_limit_order
+0    15519
+1     3426
+Name: count, dtype: int64
+client_id                           object
+trade_id                            object
+trade_date                          object
+trade_type                          object
+trade_name                          object
+trade_action                        object
+trade_amount                       float64
+quantity                           float64
+price_per_unit                     float64
+trade_fee                          float64
+portfolio_allocation_percentage    float64
+holding_period_days                float64
+auto_invest_flag                     int64
+market_condition                    object
+trade_channel                       object
+stop_loss_or_limit_order             int64
+dtype: object
+  client_id  number_of_trades  total_trade_amount  avg_trade_amount  \
+0    C10003                12            46033.65       3836.137500   
+1    C10006                 5            12755.46       2551.092000   
+2    C10007                12            24234.52       2019.543333   
+3    C10011                16            41553.14       2597.071250   
+4    C10014                10            79177.68       7917.768000   
+
+   total_trade_fee  avg_trade_fee  avg_portfolio_allocation  \
+0           151.00      12.583333                  0.249167   
+1            44.09       8.818000                  0.622000   
+2            88.44       7.370000                  0.259167   
+3           144.54       9.033750                  0.606250   
+4           321.42      32.142000                  0.411000   
+
+   median_holding_period  auto_invest_ratio  avg_quantity  avg_price_per_unit  \
+0                  139.5           0.083333     17.206250          378.982500   
+1                    NaN           0.400000      2.750600          485.230000   
+2                  184.0           0.250000      7.654333          271.607500   
+3                  148.0           0.125000      4.194000          513.936875   
+4                   97.0           0.400000      7.528900         1380.952000   
+
+   stop_loss_ratio  
+0         0.083333  
+1         0.000000  
+2         0.166667  
+3         0.250000  
+4         0.200000  
+Data Types: client_id                           object
+trade_id                            object
+trade_date                          object
+trade_type                          object
+trade_name                          object
+trade_action                        object
+trade_amount                       float64
+quantity                           float64
+price_per_unit                     float64
+trade_fee                          float64
+portfolio_allocation_percentage    float64
+holding_period_days                float64
+auto_invest_flag                     int64
+market_condition                    object
+trade_channel                       object
+stop_loss_or_limit_order             int64
+dtype: object</code></pre>
+</div>
+</div>
+</section>
+<section id="merging-the-datasets" class="level5">
+<h5 class="anchored" data-anchor-id="merging-the-datasets">Merging the Datasets</h5>
+<div id="610965db" class="cell" data-execution_count="192">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">""" Merge the Datasets """</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Merging the demographic data with the account activity and funding data.</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>df_combined <span class="op">=</span> df_fund2.merge(df_demo, on <span class="op">=</span> <span class="st">'client_id'</span>, how<span class="op">=</span> <span class="st">'left'</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Merging the combined data with the behavioural dataset.</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>df_combined <span class="op">=</span> df_combined.merge(df_behaviour, on <span class="op">=</span> <span class="st">'client_id'</span>, how <span class="op">=</span> <span class="st">'left'</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge the final feature engineered trading dataset to the others.</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>df_combined <span class="op">=</span> df_combined.merge(trade_agg, on <span class="op">=</span> <span class="st">'client_id'</span>, how <span class="op">=</span> <span class="st">'left'</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking final dataset.</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Checking the final dataset shape:</span><span class="ch">\n</span><span class="ss">"</span>, df_combined.shape)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Checking the final dataset columns and datatypes:</span><span class="ch">\n</span><span class="ss">"</span>, df_combined.dtypes)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Checking the final dataset colums:</span><span class="ch">\n</span><span class="ss">"</span>, df_combined.head())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Checking the final dataset shape:
+ (2456, 43)
+
+Checking the final dataset columns and datatypes:
+ client_id                                  object
+first_deposit_date                         object
+last_deposit_date                          object
+first_deposit_amount                      float64
+last_deposit_amount                       float64
+total_deposit_value                       float64
+number_of_deposits                          int64
+total_withdrawal_amount                   float64
+number_of_withdrawals                       int64
+account_status                             object
+portfolio_value                           float64
+dormancy_risk                               int64
+avg_deposit_size                          float64
+withdrawal_deposit_ratio                  float64
+account_creation_date              datetime64[ns]
+age                                       float64
+gender                                     object
+province                                   object
+employment_status                          object
+income_bracket                             object
+risk_profile                               object
+onboarding_completion                      object
+account_age_days                          float64
+app_login_frequency                         int64
+last_login_date                            object
+watchlist_count                             int64
+completed_education_modules                 int64
+notification_click_through_rate           float64
+investment_style                           object
+support_tickets_logged                      int64
+marketing_emails_opened                     int64
+engagement_score                            int64
+number_of_trades                          float64
+total_trade_amount                        float64
+avg_trade_amount                          float64
+total_trade_fee                           float64
+avg_trade_fee                             float64
+avg_portfolio_allocation                  float64
+median_holding_period                     float64
+auto_invest_ratio                         float64
+avg_quantity                              float64
+avg_price_per_unit                        float64
+stop_loss_ratio                           float64
+dtype: object
+
+Checking the final dataset colums:
+   client_id first_deposit_date last_deposit_date  first_deposit_amount  \
+0    C10003   2023/11/13 22:20  2024/05/23 16:12                218.98   
+1    C10004   2026/05/31 12:10  2026/08/15 15:40                 50.00   
+2    C10006   2026/03/09 00:16  2026/05/20 22:58               1369.78   
+3    C10007   2023/08/27 00:17  2024/01/01 20:22               3842.38   
+4    C10008   2026/06/26 22:49  2026/06/26 22:49               1121.00   
+
+   last_deposit_amount  total_deposit_value  number_of_deposits  \
+0              4678.67             15139.57                   9   
+1               269.24              5664.28                   5   
+2              1037.61             21138.62                  16   
+3              1569.32              7928.13                   5   
+4               806.67              5785.18                   6   
+
+   total_withdrawal_amount  number_of_withdrawals  \
+0                  3436.74                      7   
+1                     0.00                      0   
+2                  7824.74                      3   
+3                  2220.45                      2   
+4                   199.50                      1   
+
+                      account_status  ...  total_trade_amount  \
+0            No Activity for 60 Days  ...            46033.65   
+1                             Active  ...                 NaN   
+2                             Active  ...            12755.46   
+3  Dormant (Inactive for 6+ Month's)  ...            24234.52   
+4            No Activity for 60 Days  ...                 NaN   
+
+   avg_trade_amount  total_trade_fee  avg_trade_fee avg_portfolio_allocation  \
+0       3836.137500           151.00      12.583333                 0.249167   
+1               NaN              NaN            NaN                      NaN   
+2       2551.092000            44.09       8.818000                 0.622000   
+3       2019.543333            88.44       7.370000                 0.259167   
+4               NaN              NaN            NaN                      NaN   
+
+   median_holding_period auto_invest_ratio avg_quantity avg_price_per_unit  \
+0                  139.5          0.083333    17.206250           378.9825   
+1                    NaN               NaN          NaN                NaN   
+2                    NaN          0.400000     2.750600           485.2300   
+3                  184.0          0.250000     7.654333           271.6075   
+4                    NaN               NaN          NaN                NaN   
+
+  stop_loss_ratio  
+0        0.083333  
+1             NaN  
+2        0.000000  
+3        0.166667  
+4             NaN  
+
+[5 rows x 43 columns]</code></pre>
+</div>
+</div>
+</section>
+<section id="cleaning-merged-dataset" class="level5">
+<h5 class="anchored" data-anchor-id="cleaning-merged-dataset">Cleaning: Merged Dataset</h5>
+<p>First checking how the data looks across columns, then for missing values and then duplicates.</p>
+<div id="12a8dbd5" class="cell" data-execution_count="193">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df<span class="op">=</span> df_combined</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking columns</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head(<span class="dv">2</span>).T)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Find C10004:</span><span class="ch">\n</span><span class="st">"</span>, trade_agg[trade_agg[<span class="st">'client_id'</span>].<span class="bu">str</span>.contains(<span class="st">'C10004'</span>, case<span class="op">=</span><span class="va">False</span>, na<span class="op">=</span><span class="va">False</span>)])</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Find C10007:</span><span class="ch">\n</span><span class="st">"</span>, trade_agg[trade_agg[<span class="st">'client_id'</span>].<span class="bu">str</span>.contains(<span class="st">'C10007'</span>, case<span class="op">=</span><span class="va">False</span>, na<span class="op">=</span><span class="va">False</span>)])</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Find C10008:</span><span class="ch">\n</span><span class="ss">"</span>,trade_agg[trade_agg[<span class="st">'client_id'</span>].<span class="bu">str</span>.contains(<span class="st">'C10008'</span>, case<span class="op">=</span><span class="va">False</span>, na<span class="op">=</span><span class="va">False</span>)])</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking unique columns again</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique income brackets:</span><span class="ch">\n</span><span class="ss">"</span>, df[<span class="st">"income_bracket"</span>].unique())</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Risk Profile:</span><span class="ch">\n</span><span class="ss">"</span>, df[<span class="st">"risk_profile"</span>].unique())</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Investment_Style:</span><span class="ch">\n</span><span class="ss">"</span>, df[<span class="st">"investment_style"</span>].unique())</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique Gender:</span><span class="ch">\n</span><span class="ss">"</span>, df[<span class="st">"gender"</span>].unique())</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Unique onboarding_completion:</span><span class="ch">\n</span><span class="ss">"</span>,df[<span class="st">"onboarding_completion"</span>].unique())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(2456, 43)
+                                                       0                    1
+client_id                                         C10003               C10004
+first_deposit_date                      2023/11/13 22:20     2026/05/31 12:10
+last_deposit_date                       2024/05/23 16:12     2026/08/15 15:40
+first_deposit_amount                              218.98                 50.0
+last_deposit_amount                              4678.67               269.24
+total_deposit_value                             15139.57              5664.28
+number_of_deposits                                     9                    5
+total_withdrawal_amount                          3436.74                  0.0
+number_of_withdrawals                                  7                    0
+account_status                   No Activity for 60 Days               Active
+portfolio_value                                 13069.49              9018.05
+dormancy_risk                                          1                    0
+avg_deposit_size                             1682.174444             1132.856
+withdrawal_deposit_ratio                        0.227004                  0.0
+account_creation_date                2023-11-06 20:59:00  2026-05-30 05:44:00
+age                                                 41.0                 54.0
+gender                                                 F                    M
+province                                      North West        Northern Cape
+employment_status                              Part-Time            Full-Time
+income_bracket                                 R25k-R40k            R15k-R25k
+risk_profile                                Conservative             Moderate
+onboarding_completion                               True                 True
+account_age_days                                  1081.0                145.0
+app_login_frequency                                   16                   13
+last_login_date                         2026/05/03 12:51     2026/06/25 10:19
+watchlist_count                                        5                    9
+completed_education_modules                            5                    1
+notification_click_through_rate                     0.37                 0.21
+investment_style                     Passive/Auto-invest             Inactive
+support_tickets_logged                                 1                    0
+marketing_emails_opened                               10                    6
+engagement_score                                      36                   29
+number_of_trades                                    12.0                  NaN
+total_trade_amount                              46033.65                  NaN
+avg_trade_amount                               3836.1375                  NaN
+total_trade_fee                                    151.0                  NaN
+avg_trade_fee                                  12.583333                  NaN
+avg_portfolio_allocation                        0.249167                  NaN
+median_holding_period                              139.5                  NaN
+auto_invest_ratio                               0.083333                  NaN
+avg_quantity                                    17.20625                  NaN
+avg_price_per_unit                              378.9825                  NaN
+stop_loss_ratio                                 0.083333                  NaN
+Find C10004:
+ Empty DataFrame
+Columns: [client_id, number_of_trades, total_trade_amount, avg_trade_amount, total_trade_fee, avg_trade_fee, avg_portfolio_allocation, median_holding_period, auto_invest_ratio, avg_quantity, avg_price_per_unit, stop_loss_ratio]
+Index: []
+Find C10007:
+   client_id  number_of_trades  total_trade_amount  avg_trade_amount  \
+2    C10007                12            24234.52       2019.543333   
+
+   total_trade_fee  avg_trade_fee  avg_portfolio_allocation  \
+2            88.44           7.37                  0.259167   
+
+   median_holding_period  auto_invest_ratio  avg_quantity  avg_price_per_unit  \
+2                  184.0               0.25      7.654333            271.6075   
+
+   stop_loss_ratio  
+2         0.166667  
+Find C10008:
+ Empty DataFrame
+Columns: [client_id, number_of_trades, total_trade_amount, avg_trade_amount, total_trade_fee, avg_trade_fee, avg_portfolio_allocation, median_holding_period, auto_invest_ratio, avg_quantity, avg_price_per_unit, stop_loss_ratio]
+Index: []
+Unique income brackets:
+ ['R25k-R40k' 'R15k-R25k' 'R10k-R15k' 'R5k-R10k' nan 'R40k-R70k'
+ 'Prefer Not to Say' '&gt;R70k' '&lt;R5k']
+Unique Risk Profile:
+ ['Conservative' 'Moderate' 'Aggressive' nan]
+Unique Investment_Style:
+ ['Passive/Auto-invest' 'Inactive' 'Diversified' 'Equity-focused'
+ 'Retirement-focused' 'Crypto-heavy' 'Speculative' 'ETF-focused']
+Unique Gender:
+ ['F' 'M' nan 'Prefer Not To Say' 'Other']
+Unique onboarding_completion:
+ ['True' nan]</code></pre>
+</div>
+</div>
+<p>Some clients like C10004 and C10008 have deposited money but never made a trade, therefore, their trade columns show NaN’s. The NaN’s need to be replaced with 0’s.</p>
+<div id="c7ea5254" class="cell" data-execution_count="194">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Replacing missing trading data with zero's</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>trading_cols <span class="op">=</span> [<span class="st">"number_of_trades"</span>,<span class="st">"total_trade_amount"</span>,<span class="st">"avg_trade_amount"</span>,<span class="st">"total_trade_fee"</span>,<span class="st">"avg_trade_fee"</span>,<span class="st">"avg_portfolio_allocation"</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"median_holding_period"</span>,<span class="st">"auto_invest_ratio"</span>,<span class="st">"avg_quantity"</span>,<span class="st">"avg_price_per_unit"</span>,<span class="st">"stop_loss_ratio"</span>]</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>df[trading_cols] <span class="op">=</span> (df_combined[trading_cols].fillna(<span class="dv">0</span>))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking new columns </span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"First Two Clients:</span><span class="ch">\n</span><span class="ss">"</span>,df.head(<span class="dv">2</span>).T)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Null Values:</span><span class="ch">\n</span><span class="ss">"</span>,df.isnull().<span class="bu">sum</span> ())</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>rows_with_nan <span class="op">=</span> df[df.isna().<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>)]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>unique_clients_with_nan <span class="op">=</span> rows_with_nan[<span class="st">'client_id'</span>].unique()</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Clients with missing data: </span><span class="sc">{</span>unique_clients_with_nan<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>First Two Clients:
+                                                        0                    1
+client_id                                         C10003               C10004
+first_deposit_date                      2023/11/13 22:20     2026/05/31 12:10
+last_deposit_date                       2024/05/23 16:12     2026/08/15 15:40
+first_deposit_amount                              218.98                 50.0
+last_deposit_amount                              4678.67               269.24
+total_deposit_value                             15139.57              5664.28
+number_of_deposits                                     9                    5
+total_withdrawal_amount                          3436.74                  0.0
+number_of_withdrawals                                  7                    0
+account_status                   No Activity for 60 Days               Active
+portfolio_value                                 13069.49              9018.05
+dormancy_risk                                          1                    0
+avg_deposit_size                             1682.174444             1132.856
+withdrawal_deposit_ratio                        0.227004                  0.0
+account_creation_date                2023-11-06 20:59:00  2026-05-30 05:44:00
+age                                                 41.0                 54.0
+gender                                                 F                    M
+province                                      North West        Northern Cape
+employment_status                              Part-Time            Full-Time
+income_bracket                                 R25k-R40k            R15k-R25k
+risk_profile                                Conservative             Moderate
+onboarding_completion                               True                 True
+account_age_days                                  1081.0                145.0
+app_login_frequency                                   16                   13
+last_login_date                         2026/05/03 12:51     2026/06/25 10:19
+watchlist_count                                        5                    9
+completed_education_modules                            5                    1
+notification_click_through_rate                     0.37                 0.21
+investment_style                     Passive/Auto-invest             Inactive
+support_tickets_logged                                 1                    0
+marketing_emails_opened                               10                    6
+engagement_score                                      36                   29
+number_of_trades                                    12.0                  0.0
+total_trade_amount                              46033.65                  0.0
+avg_trade_amount                               3836.1375                  0.0
+total_trade_fee                                    151.0                  0.0
+avg_trade_fee                                  12.583333                  0.0
+avg_portfolio_allocation                        0.249167                  0.0
+median_holding_period                              139.5                  0.0
+auto_invest_ratio                               0.083333                  0.0
+avg_quantity                                    17.20625                  0.0
+avg_price_per_unit                              378.9825                  0.0
+stop_loss_ratio                                 0.083333                  0.0
+
+Null Values:
+ client_id                           0
+first_deposit_date                  0
+last_deposit_date                   0
+first_deposit_amount                0
+last_deposit_amount                 0
+total_deposit_value                 0
+number_of_deposits                  0
+total_withdrawal_amount             0
+number_of_withdrawals               0
+account_status                      0
+portfolio_value                     0
+dormancy_risk                       0
+avg_deposit_size                    0
+withdrawal_deposit_ratio            0
+account_creation_date              16
+age                                16
+gender                             16
+province                           16
+employment_status                  16
+income_bracket                     16
+risk_profile                       16
+onboarding_completion              16
+account_age_days                   16
+app_login_frequency                 0
+last_login_date                     0
+watchlist_count                     0
+completed_education_modules         0
+notification_click_through_rate     0
+investment_style                    0
+support_tickets_logged              0
+marketing_emails_opened             0
+engagement_score                    0
+number_of_trades                    0
+total_trade_amount                  0
+avg_trade_amount                    0
+total_trade_fee                     0
+avg_trade_fee                       0
+avg_portfolio_allocation            0
+median_holding_period               0
+auto_invest_ratio                   0
+avg_quantity                        0
+avg_price_per_unit                  0
+stop_loss_ratio                     0
+dtype: int64
+
+Clients with missing data: ['C10015' 'C10352' 'C11194' 'C11624' 'C11819' 'C12223' 'C12290' 'C12769'
+ 'C13009' 'C13579' 'C14014' 'C14317' 'C14449' 'C14691' 'C14942' 'C14989']</code></pre>
+</div>
+</div>
+<p>Missing 16 clients demographic data, but due to the small number these clients will be removed.</p>
+<div id="06f2a033" class="cell" data-execution_count="195">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.dropna (subset<span class="op">=</span> [<span class="st">"account_creation_date"</span>, <span class="st">"age"</span>, <span class="st">"gender"</span>, <span class="st">"province"</span>, <span class="st">"employment_status"</span>, <span class="st">"income_bracket"</span>, <span class="st">"risk_profile"</span>, <span class="st">"onboarding_completion"</span>, <span class="st">"account_age_days"</span>])</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking if the onboarding_completion NaN values drop</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"onboarding_completion"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="195">
+<pre><code>onboarding_completion
+True    2440
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>Checking for duplicates:</p>
+<div id="f6040d8d" class="cell" data-execution_count="199">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Duplicate Check:</span><span class="ch">\n</span><span class="ss">"</span>,df.duplicated().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Duplicate Check:
+ 0</code></pre>
+</div>
+</div>
+<p>The latest from the columns below were used to determine account status and will be removed to prevent leakage. Any identifiers will also be removed to prevent proxy discrimination.</p>
+<p>The following six columns will be removed: - <code>client_id</code> - <code>account_status</code> - <code>last_login_date</code> - <code>last_deposit_date</code> - <code>account_creation_date</code> - <code>first_deposit_date</code></p>
+<p>Additionally, <code>onboarding_completion</code> only has True values after merging and removing <code>Never Funded</code> accounts. The <code>onboarding_completion</code> has no variance and will therefore have very little predictive value and also be removed</p>
+<div id="a0c22670" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>columns_to_drop <span class="op">=</span> [<span class="st">"client_id"</span>, <span class="st">"account_status"</span>, <span class="st">"last_login_date"</span>, <span class="st">"last_deposit_date"</span>, <span class="st">"account_creation_date"</span>, <span class="st">"first_deposit_date"</span>, <span class="st">"onboarding_completion"</span>]</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.drop(columns <span class="op">=</span> columns_to_drop, errors<span class="op">=</span> <span class="st">"ignore"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(2440, 37)</code></pre>
+</div>
+</div>
+<p>All seven columns were dropped, changing the column number from 43 to 37. This finishes cleaning of the merged dataset.</p>
+</section>
+</section>
+<section id="next-preprocessing-data-preprocessing-for-the-model" class="level2">
+<h2 class="anchored" data-anchor-id="next-preprocessing-data-preprocessing-for-the-model">Next, Preprocessing: Data Preprocessing for the Model</h2>
+<p>The cleaned client dataset contains both predictor variables and the target variable (dormancy_risk).</p>
+<p>Before training the XGBoost model:</p>
+<p>Predictor variables (X) and the target variable (y) are separated. Categorical variables are encoded into numeric representations. The dataset is split into training and testing subsets using a stratified split to preserve the class distribution. The resulting datasets are used for model training and validation.</p>
+<p>The model requires numeric data, therefore, all categorical columns require encoding.</p>
+<ol type="1">
+<li>Risk profile has 3 options, making it low cardinality.
+<ul>
+<li>Low cardinality ordinal features like risk profile can be encoded using ordinal encoding.</li>
+</ul></li>
+<li>Gender, employment_status, investment_style and province are high cardinality nominal features, while income_bracket and risk_profile is a high cardinality ordinal feature.
+<ul>
+<li>All high cardinality features will undergo One-Hot encoding, meanwhile income_bracket and risk_profile will require ordinal encoding to keep its scale pattern.</li>
+</ul></li>
+</ol>
+<section id="preprocessing-encoding" class="level4">
+<h4 class="anchored" data-anchor-id="preprocessing-encoding">Preprocessing: Encoding</h4>
+<div id="1c65dae1" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Preprocessing: Encoding</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordinal Encoding of income_bracket and risk_profile.</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>income_mapping <span class="op">=</span> {<span class="st">"&lt;R5k"</span> : <span class="dv">0</span>, <span class="st">"R5k-R10k"</span> : <span class="dv">1</span>, <span class="st">"R10k-R15k"</span> : <span class="dv">2</span>, <span class="st">"R15k-R25k"</span> : <span class="dv">3</span>, <span class="st">"R25k-R40k"</span> : <span class="dv">4</span>, <span class="st">"R40k-R70k"</span> : <span class="dv">5</span>, <span class="st">"&gt;R70k"</span> : <span class="dv">6</span>, <span class="st">"Prefer Not to Say"</span> : <span class="op">-</span><span class="dv">1</span> }</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"income_bracket"</span>] <span class="op">=</span> df[<span class="st">"income_bracket"</span>].<span class="bu">map</span>(income_mapping)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>risk_mapping <span class="op">=</span> {<span class="st">"Conservative"</span> : <span class="dv">0</span>, <span class="st">"Moderate"</span> : <span class="dv">1</span>, <span class="st">"Aggressive"</span> : <span class="dv">2</span>}</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"risk_profile"</span>] <span class="op">=</span> df[<span class="st">"risk_profile"</span>].<span class="bu">map</span>(risk_mapping)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="co"># One-Hot Encoding</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>catcols <span class="op">=</span> [<span class="st">"gender"</span>, <span class="st">"province"</span>, <span class="st">"employment_status"</span>, <span class="st">"investment_style"</span>]</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.get_dummies(df, columns<span class="op">=</span>catcols, drop_first<span class="op">=</span> <span class="va">True</span>, dtype<span class="op">=</span> <span class="bu">int</span>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Check if values were encoded:</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.select_dtypes(include<span class="op">=</span> <span class="st">"object"</span>).columns.tolist())</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Target variable to predict:</span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="co">#y = df["dormancy_risk"]</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Selected Features to use for prediction:</span></span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a><span class="co">#X = df.drop(columns= ["dormancy_risk"])</span></span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Check Categorical columns:</span></span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a><span class="co">#print(X.select_dtypes(include= "object").columns.tolist())</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[]
+(2440, 67)</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="model-training" class="level2">
+<h2 class="anchored" data-anchor-id="model-training">Model Training</h2>
+</section>
+<section id="model-validation" class="level2">
+<h2 class="anchored" data-anchor-id="model-validation">Model Validation</h2>
+</section>
+<section id="results-visualisation" class="level2">
+<h2 class="anchored" data-anchor-id="results-visualisation">Results Visualisation</h2>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

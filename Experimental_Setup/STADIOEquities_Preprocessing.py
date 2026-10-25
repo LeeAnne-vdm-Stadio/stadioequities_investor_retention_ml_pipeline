@@ -75,12 +75,13 @@ trade_agg = df_trade.groupby("client_id").agg({
     "holding_period_days": "median", # Holding behaviour
     "auto_invest_flag": "mean", # Automation behaviour
     "quantity": "mean", # Trade size
-    "price_per_unit": "mean" 
+    "price_per_unit": "mean",
+    "stop_loss_or_limit_order" : "mean" 
  })
 
 trade_agg.columns = [
-    "number_of_trades", "total_trade_amount", "avg_trade_amount", "total_trade_fees", "avg_trade_fees",
-    "avg_portfolio_allocation", "median_holding_period", "auto_invest_ratio", "avg_quantity", "avg_price_per_unit"
+    "number_of_trades", "total_trade_amount", "avg_trade_amount", "total_trade_fee", "avg_trade_fee",
+    "avg_portfolio_allocation", "median_holding_period", "auto_invest_ratio", "avg_quantity", "avg_price_per_unit", "stop_loss_ratio"
 ]
 trade_agg = trade_agg.reset_index()
 # Feature engineer valuable information for the trade data:
