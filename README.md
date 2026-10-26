@@ -18,7 +18,7 @@ Finally, the main benefit of a data science pipeline is to provide a model to pr
 Despite STADIOEquities having over 2.3 million registered accounts, a large portion remains inactive, with 41% never receiving a deposit and only 33% are considered active. Fundamentally, client behaviour, demographic factors, onboarding patterns and engagement characteristics associated with dormant accounts remain ambiguous. Therefore, this study aims to build models which can predict whether an account is at high risk of becoming dormant or not, by using routinely collected client user data, trade transaction history, engagement metrics and onboarding behaviour. 
 The main purpose of this study is to generate a model for insights which may support STADIOEquities in designing and implementing targeted interventions at the best time, improve client activation, and strengthen long-term investor retention.
 
-## Repository Structure - Updated (28/09/2026)
+## Repository Structure - Updated (26/10/2026)
 - New structure can be found in the File_Structure.txt file
 - First go and run the requirements.txt file in your terminal using ` pip install -r requirements.txt ` to download the necessary libraries. 
 - Next open and run the files in these folders in order for replication by running their scripts in the terminal:
@@ -32,13 +32,13 @@ Datasets --> Experimental_Setup --> Models --> Experimental_Results --> Statisti
 ### Description of the Repository Folders:
 #### Datasets - Includes the raw and cleaned datasets -- Updated: Includes Literature Review PDF
 #### Models - The python scripts for any final models built. 
-#### Final_Model - The jupyter notebook for the final model is in this folder with the presentation pdf. -- Updated
+#### Final_Model - The jupyter notebook for the final model is in this folder with the presentation pdf. -- Updated 26/10/2026
 #### Experimental_Setup - Preprocessing pipeline scripts and feature engineering scripts. 
 #### Experimental_Results - Model performance reports and comparisons of metrics.
 #### Statistical_Helper_and_Comparison_Scripts - Helper scripts for statistical exploratory analysis or tests on predictive models. 
 #### Visualisation_Scripts - Includes any plots or charts created to explain exploratory analysis, statistical results or model metric comparisons. 
 
-## Video Presentation
+## Video Presentation -- Updated 26/10/2026
 The final video presentation may be accessed by one of these links.
 
 - Sharepoint link : [Final_Presentation_SP](https://stadiomultiversity-my.sharepoint.com/:v:/g/personal/26303902_stadio_ac_za/IQCYQsJlr-ghTaEdDubeU_LlARpejEq1jtd1yTUwLaO3EXo?e=xDhr0E)
