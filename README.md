@@ -32,16 +32,17 @@ Datasets --> Experimental_Setup --> Models --> Experimental_Results --> Statisti
 ### Description of the Repository Folders:
 #### Datasets - Includes the raw and cleaned datasets -- Updated: Includes Literature Review PDF
 #### Models - The python scripts for any final models built. 
-#### Final_Model - The final model jupyter notebook is in this folder and the presentation pdf. -- Updated
-#### Experimental_Setup - Preprocessing pipeline scripts and feature engineering scripts. --
+#### Final_Model - The jupyter notebook for the final model is in this folder with the presentation pdf. -- Updated
+#### Experimental_Setup - Preprocessing pipeline scripts and feature engineering scripts. 
 #### Experimental_Results - Model performance reports and comparisons of metrics.
 #### Statistical_Helper_and_Comparison_Scripts - Helper scripts for statistical exploratory analysis or tests on predictive models. 
 #### Visualisation_Scripts - Includes any plots or charts created to explain exploratory analysis, statistical results or model metric comparisons. 
 
 ## Video Presentation
 The final video presentation may be accessed by one of these links.
-Sharepoint link : [text](https://stadiomultiversity-my.sharepoint.com/:v:/g/personal/26303902_stadio_ac_za/IQCYQsJlr-ghTaEdDubeU_LlARpejEq1jtd1yTUwLaO3EXo?e=xDhr0E)
-Youtube link: [text](https://youtu.be/3e-1w0kDAIM)
+
+- Sharepoint link : [Final_Presentation_SP](https://stadiomultiversity-my.sharepoint.com/:v:/g/personal/26303902_stadio_ac_za/IQCYQsJlr-ghTaEdDubeU_LlARpejEq1jtd1yTUwLaO3EXo?e=xDhr0E)
+- Youtube link: [Final_Presentation_YT](https://youtu.be/3e-1w0kDAIM)
 
 ## RAAIDD Log
 | RAAIDD       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
